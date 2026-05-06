@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Edit User</h1>
+
+<form action="/users/edit/{{ user.id }}" method="POST" class="form-row">
+    <input type="text" name="full_name" placeholder="Full Name" value="{{ user.full_name }}" required>
+    <input type="text" name="username" placeholder="Username" value="{{ user.username }}" required>
+    <input type="password" name="password" placeholder="New Password (leave blank to keep current)">
+    <input type="text" name="phone" placeholder="Phone Number (optional)" value="{{ user.phone or '' }}">
+    <select name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+        <option value="stock_manager" {% if user.role == 'stock_manager' %}selected{% endif %}>Stock Manager</option>
+        <option value="sales_staff" {% if user.role == 'sales_staff' %}selected{% endif %}>Sales Staff</option>
+    </select>
+    <button type="submit">Update User</button>
+    <a href="/users" class="btn">Cancel</a>
+</form>
+{% endblock %}

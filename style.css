@@ -1,0 +1,372 @@
+/* ============================================
+   RESET - removes default browser spacing
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    background: #f4f4f4;
+    min-height: 100vh;
+}
+
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.sidebar {
+    width: 220px;
+    background: #2c3e50;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.logged-in-as {
+    text-align: center;
+    font-size: 12px;
+    color: #bbb;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3d566e;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 4px;
+    border-radius: 5px;
+}
+
+.sidebar a:hover {
+    background: #34495e;
+}
+
+.logout-link {
+    margin-top: 30px;
+    color: #e74c3c !important;
+    border-top: 1px solid #3d566e;
+    padding-top: 15px !important;
+}
+
+
+/* ============================================
+   MAIN CONTENT AREA
+   ============================================ */
+.main-content {
+    margin-left: 220px;
+    padding: 30px;
+    width: 100%;
+}
+
+/* When there is no sidebar (login page) */
+.main-content.no-sidebar {
+    margin-left: 0;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #2c3e50;
+    margin: 25px 0 15px 0;
+}
+
+h3 {
+    color: #444;
+    margin: 15px 0 10px 0;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+
+/* ============================================
+   LOGIN PAGE
+   ============================================ */
+.login-box {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-box h1 {
+    margin-bottom: 5px;
+}
+
+.login-box p {
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.login-box label {
+    font-weight: bold;
+    color: #444;
+}
+
+.login-box input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.login-box button {
+    margin-top: 10px;
+    padding: 12px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #34495e;
+}
+
+
+/* ============================================
+   DASHBOARD CARDS
+   ============================================ */
+.cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+}
+
+.card h3 {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.big-number {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Colored left borders for cards */
+.card.warning {
+    border-left: 4px solid #f39c12;
+}
+
+.card.good {
+    border-left: 4px solid #27ae60;
+}
+
+.card.danger {
+    border-left: 4px solid #e74c3c;
+}
+
+
+/* ============================================
+   TABLES
+   ============================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+}
+
+tr:hover {
+    background: #f9f9f9;
+}
+
+/* Yellow background for unread alert rows */
+tr.unread-row {
+    background: #fff8e1;
+}
+
+
+/* ============================================
+   FORMS
+   ============================================ */
+
+/* Horizontal form (inputs side by side) */
+.form-row {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Vertical form (inputs stacked on top of each other) */
+.form-column {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-column label {
+    font-weight: bold;
+    color: #444;
+    margin-top: 5px;
+}
+
+/* All inputs and dropdowns */
+input, select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+button, .btn {
+    padding: 8px 16px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+}
+
+button:hover, .btn:hover {
+    background: #34495e;
+}
+
+/* Small buttons (used in tables) */
+.btn.small {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* Red buttons (delete, danger) */
+.red-btn {
+    background: #e74c3c;
+}
+
+.red-btn:hover {
+    background: #c0392b;
+}
+
+/* Row of buttons with spacing */
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+
+/* ============================================
+   BADGES (status labels)
+   ============================================ */
+.badge {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: white;
+}
+
+.badge.green {
+    background: #27ae60;
+}
+
+.badge.orange {
+    background: #f39c12;
+}
+
+.badge.red {
+    background: #e74c3c;
+}
+
+
+/* ============================================
+   FLASH MESSAGES
+   (the green/red/blue boxes that appear
+    after you do something, like "Product added!")
+   ============================================ */
+.flash {
+    padding: 12px 18px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.flash.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash.danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.flash.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}

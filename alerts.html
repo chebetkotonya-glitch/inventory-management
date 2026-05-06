@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Alerts</h1>
+
+<div class="button-row">
+    <a href="/alerts/scan" class="btn">Scan Stock Now</a>
+    <a href="/alerts/read-all" class="btn">Mark All as Read</a>
+</div>
+
+{% if alerts %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Message</th>
+            <th>Current Stock</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in alerts %}
+        <tr class="{{ 'unread-row' if a.is_read == 0 }}">
+            <td>{{ a.date_created }}</td>
+            <td>{{ a.product_name }}</td>
+            <td>{{ a.message }}</td>
+            <td>{{ a.quantity }}</td>
+            <td>
+                {% if a.is_read == 0 %}
+                    <span class="badge orange">Unread</span>
+                {% else %}
+                    <span class="badge green">Read</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if a.is_read == 0 %}
+                    <a href="/alerts/read/{{ a.id }}" class="btn small">Mark Read</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No alerts yet. Click "Scan Stock Now" to check for low stock items.</p>
+{% endif %}
+{% endblock %}

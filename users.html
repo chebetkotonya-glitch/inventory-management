@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Manage Users</h1>
+
+<!-- Add a new user -->
+<h3>Add New User</h3>
+<form action="/users/add" method="POST" class="form-row">
+    <input type="text" name="full_name" placeholder="Full Name" required>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="text" name="phone" placeholder="Phone Number (optional)">
+    <select name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="admin">Admin</option>
+        <option value="stock_manager">Stock Manager</option>
+        <option value="sales_staff">Sales Staff</option>
+    </select>
+    <button type="submit">Add User</button>
+</form>
+
+<!-- All Users -->
+<h3>All Users</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Username</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Date Created</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.full_name }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.phone or '-' }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.date_created }}</td>
+            <td>
+                {% if user.id != session['user_id'] %}
+                <a href="/users/edit/{{ user.id }}" class="btn small">Edit</a>
+                <a href="/users/delete/{{ user.id }}" class="btn small red-btn"
+                   onclick="return confirm('Are you sure you want to delete this user?')">Delete</a>
+                {% else %}
+                <span>(You)</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

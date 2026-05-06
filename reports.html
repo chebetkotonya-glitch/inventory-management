@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Reports</h1>
+
+<!-- Navigation link to inventory -->
+<div class="reports-header">
+    <a href="/inventory" class="btn btn-inventory">📦 Manage Inventory</a>
+</div>
+
+<div class="widgets-grid">
+    <div class="widget">
+        <h3>Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+    <div class="widget">
+        <h3>Low Stock Items</h3>
+        <p>{{ low_stock }}</p>
+    </div>
+    <div class="widget">
+        <h3>Today's Sales</h3>
+        <p>KES {{ "%.2f"|format(todays_sales) }}</p>
+    </div>
+    <div class="widget">
+        <h3>Unread Alerts</h3>
+        <p>{{ unread_alerts }}</p>
+    </div>
+</div>
+
+<h2>Low Stock Products</h2>
+{% if low_stock_products %}
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Reorder Level</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in low_stock_products %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category_name or 'None' }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>{{ p.reorder_level }}</td>
+            <td>{% if p.quantity == 0 %}Out of Stock{% else %}Low Stock{% endif %}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No low stock products right now.</p>
+{% endif %}
+
+<!-- Full Stock Report -->
+<h2>Full Stock Report</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Stock Value</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in all_products %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category_name or 'None' }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>KES {{ "%.2f"|format(p.price) }}</td>
+            <td>KES {{ "%.2f"|format(p.quantity * p.price) }}</td>
+            <td>
+                {% if p.quantity == 0 %}
+                    <span class="badge red">Out of Stock</span>
+                {% elif p.quantity <= p.reorder_level %}
+                    <span class="badge orange">Low Stock</span>
+                {% else %}
+                    <span class="badge green">In Stock</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

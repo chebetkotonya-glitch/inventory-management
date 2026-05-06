@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meki Retailers - Inventory System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar - only show if someone is logged in -->
+    {% if session.get('user_id') %}
+    <div class="sidebar">
+        <h2>Meki retailers Inventory System</h2>
+        <p class="logged-in-as">Logged in as:<br><strong>{{ session['full_name'] }}</strong><br>({{ session['role'] }})</p>
+
+        <a href="/">Dashboard</a>
+
+        <!-- Admin and Stock Manager can see Inventory -->
+        {% if session['role'] in ['admin', 'stock_manager'] %}
+        <a href="/inventory">Inventory</a>
+        {% endif %}
+
+        <!-- Admin, Sales Staff, and Stock Manager can see Sales -->
+        {% if session['role'] in ['admin', 'sales_staff', 'stock_manager'] %}
+        <a href="/sales">Sales</a>
+        {% endif %}
+
+        <!-- Admin, Stock Manager, and Management can see Alerts -->
+        {% if session['role'] in ['admin', 'stock_manager', 'management'] %}
+        <a href="/alerts">Alerts</a>
+        {% endif %}
+
+        <!-- Admin and Management can see Reports -->
+        {% if session['role'] in ['admin', 'management'] %}
+        <a href="/reports">Reports</a>
+        {% endif %}
+
+        <!-- Only Admin can manage users -->
+        {% if session['role'] == 'admin' %}
+        <a href="/users">Manage Users</a>
+        {% endif %}
+
+        <a href="/logout" class="logout-link">Logout</a>
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <div class="main-content {% if not session.get('user_id') %}no-sidebar{% endif %}">
+
+        <!-- Flash messages (success, error, etc.) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
